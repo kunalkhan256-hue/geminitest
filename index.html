@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Brand | Authentic Ayurvedic Remedies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1b5e20; /* Darker, professional herbal green */
+            --secondary: #25D366; /* WhatsApp Green */
+            --bg-light: #f4f7f4;
+            --white: #ffffff;
+            --text: #2c3e50;
+        }
+
+        /* --- BASIC RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg-light); line-height: 1.6; }
+
+        /* --- NAVIGATION MENU --- */
+        nav {
+            background: var(--white);
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 22px; font-weight: 700; color: var(--primary); letter-spacing: -1px; }
+        .menu-links { display: flex; list-style: none; gap: 30px; }
+        .menu-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.95rem; transition: 0.3s; }
+        .menu-links a:hover { color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('https://images.unsplash.com/photo-1512103135212-070868f03c0e?q=80&w=2000') center/cover;
+            padding: 0 20px;
+        }
+        .hero h1 { font-size: 3rem; color: var(--primary); margin-bottom: 15px; }
+        .hero p { font-size: 1.2rem; color: #555; max-width: 600px; }
+
+        /* --- CATEGORY SECTION --- */
+        .section-title { text-align: center; margin: 60px 0 40px; }
+        .section-title h2 { font-size: 2rem; color: var(--primary); }
+        .section-title .underline { width: 60px; height: 4px; background: var(--secondary); margin: 10px auto; border-radius: 2px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* --- PRODUCT GRID --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            transition: 0.3s ease;
+            position: relative;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); border-color: var(--primary); }
+        
+        .img-container { width: 100%; height: 250px; background: #eee; overflow: hidden; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        .product-info { padding: 20px; text-align: center; }
+        .product-info h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .product-info .price { color: var(--primary); font-weight: 700; font-size: 1.3rem; display: block; margin-bottom: 15px; }
+
+        /* --- THE BUTTON --- */
+        .wa-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .wa-button:hover { background: #1ebd5b; }
+
+        /* --- FOOTER --- */
+        footer { background: #1a1a1a; color: #999; padding: 60px 8%; text-align: center; }
+        footer b { color: white; }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .menu-links { display: none; } /* Simplified for now, can add a hamburger later */
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav>
+        <div class="logo">YOUR BRAND</div>
+        <ul class="menu-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">All Products</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <h1>Nature's Best Healing</h1>
+        <p>Direct from Gondia to your doorstep. Pure Ayurvedic care for a healthier life.</p>
+    </section>
+
+    <!-- PRODUCT CATALOG -->
+    <div id="products" class="container">
+        <div class="section-title">
+            <h2>Our Top Products</h2>
+            <div class="underline"></div>
+        </div>
+
+        <div class="product-grid">
+            
+            <!-- PRODUCT 1 -->
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1615485290382-441e4d019cb5?w=500" alt="Herbal Juice">
+                </div>
+                <div class="product-info">
+                    <h3>Organic Amla Juice</h3>
+                    <span class="price">₹299</span>
+                    <a href="#" class="wa-button" onclick="sendOrder('Organic Amla Juice')">
+                        Order on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500" alt="Herbal Tea">
+                </div>
+                <div class="product-info">
+                    <h3>Ayurvedic Tea Mix</h3>
+                    <span class="price">₹450</span>
+                    <a href="#" class="wa-button" onclick="sendOrder('Ayurvedic Tea Mix')">
+                        Order on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- PRODUCT 3 -->
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1563483783225-bc5336098991?w=500" alt="Oil">
+                </div>
+                <div class="product-info">
+                    <h3>Pure Brahmi Oil</h3>
+                    <span class="price">₹599</span>
+                    <a href="#" class="wa-button" onclick="sendOrder('Pure Brahmi Oil')">
+                        Order on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" style="background: white; padding: 80px 0;">
+        <div class="container" style="text-align: center;">
+            <div class="section-title">
+                <h2>Why Choose Us?</h2>
+                <div class="underline"></div>
+            </div>
+            <p style="max-width: 800px; margin: 0 auto; color: #666;">We specialize in authentic Ayurvedic remedies. Our products are sourced naturally and crafted to provide the best healthcare solutions for heart, diabetes, and overall wellness.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <!-- MAP SECTION -->
+    <section id="location" style="padding: 60px 0; background: #fff;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Location</h2>
+                <div class="underline"></div>
+            </div>
+            <div style="width: 100%; height: 400px; border-radius: 15px; overflow: hidden; border: 1px solid #ddd;">
+                <!-- Replace the URL inside 'src' with your actual Google Maps Embed link -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d59511.08537577322!2d80.16016625!3d21.46022835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2baa2032095f9d%3A0xc486440f3531b40!2sGondia%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1714930000000!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW MULTI-COLUMN FOOTER -->
+    <footer style="background-color: #f2ede4; color: #333; padding: 60px 8% 40px; border-top: 1px solid #d4cdc3; text-align: left;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; border-left: 2px solid #6d7a5f; padding-left: 30px;">
+            
+            <!-- Column 1: Useful Links -->
+            <div>
+                <h3 style="margin-bottom: 20px; font-size: 1.5rem; color: #1a1a1a;">Useful links</h3>
+                <ul style="list-style: none; line-height: 2.2;">
+                    <li><a href="#" style="text-decoration:none; color:#555;">About us</a></li>
+                    <li><a href="#" style="text-decoration:none; color:#555;">Contact us</a></li>
+                    <li><a href="#" style="text-decoration:none; color:#555;">My Account</a></li>
+                    <li><a href="#" style="text-decoration:none; color:#555;">Medicinal Herbs</a></li>
+                    <li><a href="#" style="text-decoration:none; color:#555;">Blog</a></li>
+                    <li><a href="#" style="text-decoration:none; color:#555;">FAQ's</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 2: Policies -->
+            <div>
+                <h3 style="margin-bottom: 20px; font-size: 1.5rem; color: #1a1a1a;">Policies</h3>
+                <ul style="list-style: none; line-height: 2.2;">
+                    <li><a href="#" style="text-decoration:none; color:#555;">Terms and Conditions</a></li>
+                    <li><a href="#" style="text-decoration:none; color:#555;">Privacy Policy</a></li>
+                    <li><a href="#" style="text-decoration:none; color:#555;">Returns Policy</a></li>
+                    <li><a href="#" style="text-decoration:none; color:#555;">Sitemap</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Contact Us -->
+            <div>
+                <h3 style="margin-bottom: 20px; font-size: 1.5rem; color: #1a1a1a;">Contact Us</h3>
+                <p style="font-weight: bold; font-size: 1.1rem; margin-bottom: 10px;">Your Brand Name</p>
+                <p style="color: #555; font-style: italic; line-height: 1.5; margin-bottom: 15px;">
+                    Your Office Address,<br>
+                    Gondia, Maharashtra<br>
+                    441601
+                </p>
+                <p style="margin-bottom: 5px;"><a href="mailto:info@yourbrand.com" style="text-decoration:none; color:#555;">info@yourbrand.com</a></p>
+                <p style="font-weight: bold; color: #1a1a1a;">+91 9220890052</p>
+            </div>
+
+        </div>
+
+        <div style="margin-top: 50px; text-align: center; font-size: 0.85rem; color: #888; border-top: 1px solid #e0dbd1; padding-top: 20px;">
+            &copy; 2026 Your Brand. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        function sendOrder(name) {
+            const number = "911234567890"; // Put your real WhatsApp number here
+            const text = encodeURIComponent("Hello! I want to order: " + name);
+            window.open(`https://wa.me/${number}?text=${text}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>
